@@ -3,99 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jenny [Last Name]</title>
+  <title>Jenny Z. Chen</title>
   <meta name="description" content="Cornell '28. Biotech investing." />
   <style>
     html, body {
-      height: 100%;
       margin: 0;
       padding: 0;
-      background-color: #eee9db;
-      color: #1a1a1a;
-    }
-    body {
+      height: 100%;
+      background: #0a0a0a;
+      color: #f4ede0;
       font-family: "Iowan Old Style", "Palatino Linotype", "Times New Roman", Times, serif;
-      font-size: 18px;
-      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    /* Layer 1: background image */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-image: url("images/bg.webp");
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    /* Layer 2: text content */
+    .content {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
+      padding: 0 9vw;
+      max-width: 720px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.6), 0 0 4px rgba(0,0,0,0.4);
     }
-    main {
-      max-width: 560px;
-      width: 100%;
-      padding: 80px 24px 60px;
+    .content h1 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 400;
+      margin: 0 0 1.1em 0;
+      letter-spacing: 0.02em;
     }
-    h1 {
-      font-size: 1.05rem;
-      font-weight: normal;
-      margin: 0 0 28px 0;
-      letter-spacing: 0.01em;
+    .content p {
+      font-size: clamp(16px, 1.3vw, 19px);
+      line-height: 1.65;
+      margin: 0 0 1.1em 0;
+      color: #ebe3d3;
     }
-    p {
-      margin: 0 0 22px 0;
+    .content p.signoff {
+      margin-top: 1.4em;
+      font-style: italic;
+      color: #d8cfbd;
     }
-    a {
-      color: #1a1a1a;
+    .content a {
+      color: inherit;
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
       text-decoration-thickness: 1px;
+      text-decoration-color: rgba(244, 237, 224, 0.5);
     }
-    a:hover {
-      color: #6b4a1a;
+    .content a:hover {
+      text-decoration-color: rgba(244, 237, 224, 1);
     }
-    ul.sections {
-      list-style: none;
-      padding: 0;
-      margin: 36px 0 0 0;
+
+    /* Layer 3: falling snow */
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
     }
-    ul.sections li {
-      margin-bottom: 8px;
+    .flake {
+      position: absolute;
+      top: -8%;
+      border-radius: 50%;
+      background: #cfc8bc;
+      will-change: transform;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
     }
-    footer {
-      margin-top: 48px;
-      font-size: 0.92rem;
-      color: #5a5a5a;
+    @keyframes fall {
+      0%   { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      8%   { opacity: var(--o, 0.85); }
+      92%  { opacity: var(--o, 0.85); }
+      100% { transform: translate3d(var(--dx, 0px), 110vh, 0); opacity: 0; }
     }
-    footer a { color: #5a5a5a; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flake { animation: none; opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Jenny [Last Name]</h1>
+  <div class="bg" aria-hidden="true"></div>
 
-    <p>
-      Hi, I'm Jenny. I'm a sophomore at <a href="https://www.cornell.edu">Cornell</a>
-      studying biometry &amp; statistics, and I think about
-      <a href="#">biotech investing</a> — mostly oncology, innate immunity,
-      and induced proximity therapeutics.
-    </p>
-
-    <p>
-      I help run <a href="#">Cornell BioVentures</a>, pitch at
-      <a href="#">Cornell Alpha Fund</a>, and work on growth at
-      <a href="#">Cornell Venture Capital</a>. This summer I'll be at
-      <a href="#">Citi</a> in financial strategy. Before that I did equity
-      research at <a href="#">Thompson Siegel &amp; Walmsley</a> and
-      <a href="#">Globeflex Capital</a>, and bench work in
-      <a href="#">CRISPR</a> and <a href="#">atmospheric modeling</a>.
-    </p>
-
-    <p>
-      Reach me at <a href="mailto:you@cornell.edu">you@cornell.edu</a>.
-    </p>
-
-    <ul class="sections">
-      <li><a href="/writing">writing</a></li>
-      <li><a href="/reading">reading</a></li>
-      <li><a href="/pitches">pitches</a></li>
-      <li><a href="/cv.pdf">cv</a></li>
-    </ul>
-
-    <footer>
-      <a href="https://github.com/yourhandle">github</a> ·
-      <a href="https://twitter.com/yourhandle">twitter</a> ·
-      <a href="https://linkedin.com/in/yourhandle">linkedin</a>
-    </footer>
+  <main class="content">
+    <h1>Jenny Z. Chen</h1>
+    <p>Placeholder paragraph one. This is where your intro lives — who you are, what you're working on, what you did before, with the words you care about <a href="#">linked</a> out to the things they refer to.</p>
+    <p>Placeholder paragraph two. A second beat that gives the reader one more thing to hold on to before the section list, or a single line about how to reach you.</p>
+    <p class="signoff">— placeholder signoff, swap to taste.</p>
   </main>
+
+  <div class="snow" aria-hidden="true" id="snow"></div>
+
+  <script>
+    (function () {
+      var container = document.getElementById('snow');
+      if (!container) return;
+      var N = 90;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < N; i++) {
+        var f = document.createElement('div');
+        f.className = 'flake';
+        var size = (Math.random() * 3 + 1.2).toFixed(2);
+        var left = (Math.random() * 100).toFixed(2);
+        var dur = (Math.random() * 9 + 8).toFixed(2);
+        var delay = (-Math.random() * 18).toFixed(2);
+        var dx = ((Math.random() - 0.5) * 80).toFixed(1);
+        var op = (Math.random() * 0.5 + 0.45).toFixed(2);
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.left = left + '%';
+        f.style.animationDuration = dur + 's';
+        f.style.animationDelay = delay + 's';
+        f.style.setProperty('--dx', dx + 'px');
+        f.style.setProperty('--o', op);
+        frag.appendChild(f);
+      }
+      container.appendChild(frag);
+    })();
+  </script>
 </body>
 </html>
